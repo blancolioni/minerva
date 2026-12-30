@@ -50,9 +50,9 @@ package body Minerva.Options is
          "Write output to the given path (default: a.out)");
 
       AP.Add_Option
-        (Make_String_Option ("pdp-11"),
+        (Make_String_Option ("pdp11"),
          "target architecture", 'a', "arch",
-         "Target architecture: pdp-11, aqua, or 6502 (default: pdp-11)");
+         "Target architecture: pdp11, aqua, or 6502 (default: pdp11)");
 
       AP.Add_Option
         (Make_Boolean_Option (False),

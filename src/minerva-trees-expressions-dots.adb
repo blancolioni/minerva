@@ -128,7 +128,8 @@ package body Minerva.Trees.Expressions.Dots is
             Component : constant Component_Reference :=
                           Component_Reference (This.Get_Entry);
          begin
-            return This.Left.Get_Partial.Add_Offset (Component.Word_Offset);
+            return This.Left.Get_Partial.Add_Offset
+              (Component.Word_Offset, Component.Entry_Type.Content);
          end;
       else
          return Dot_Entry.Get_Partial;

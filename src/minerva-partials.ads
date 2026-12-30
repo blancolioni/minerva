@@ -19,6 +19,16 @@ package Minerva.Partials is
      (Index : Tagatha.Local_Index)
       return Reference;
 
+   function Static_Address
+     (Address : Tagatha.Word_64)
+      return Reference;
+   --  Something at a fixed address
+
+   function Pointer
+     (Index : Tagatha.Local_Index)
+      return Reference;
+   --  Something at the address that is in a local
+
    function Argument
      (Index : Tagatha.Argument_Index)
       return Reference;
@@ -36,15 +46,18 @@ package Minerva.Partials is
       return Natural;
 
    function Add_Offset
-     (This  : Instance;
-      Words : Natural)
+     (This    : Instance;
+      Words   : Natural;
+      Content : Tagatha.Operand_Content)
       return Reference;
+   --  The component of This that starts after so many words
 
 private
 
    type Instance is abstract tagged
       record
-         Offset : Natural := 0;
+         Offset  : Natural := 0;
+         Content : Tagatha.Operand_Content := Tagatha.General_Content;
       end record;
 
    function Offset

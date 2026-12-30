@@ -117,6 +117,7 @@ package body Minerva.Environment is
    is
       use Minerva.Operators;
       use Minerva.Primitives;
+      use type Minerva.Types.Class_Reference;
 
       subtype Call_Reference is
         Minerva.Types.Callable.Class_Reference;
@@ -192,6 +193,13 @@ package body Minerva.Environment is
          Add_Operator ("<", Op_LT, A_A_Boolean);
          Add_Operator (">=", Op_GE, A_A_Boolean);
          Add_Operator ("<=", Op_LE, A_A_Boolean);
+      end if;
+
+      if For_Type = Boolean_Type
+        or else (For_Type.Is_Integral and then not For_Type.Is_Signed)
+      then
+         Add_Operator ("and", Op_And, A_A_A);
+         Add_Operator ("or", Op_Or, A_A_A);
       end if;
 
       if For_Type.Is_Numeric then

@@ -251,6 +251,12 @@ package body Minerva.Entries.Subprograms is
          when Op_LE =>
             Code.Operate
               (Op => Tagatha.Op_LE);
+         when Op_And =>
+            Code.Operate
+              (Op => Tagatha.Op_And);
+         when Op_Or =>
+            Code.Operate
+              (Op => Tagatha.Op_Or);
          when others =>
             raise Constraint_Error with
             This.Cased_Text & ": unimplemented intrinsic";

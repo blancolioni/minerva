@@ -61,7 +61,12 @@ private
    overriding function Get_Partial
      (This : not null access constant Instance)
       return Minerva.Partials.Reference
-   is (Minerva.Partials.Local (This.Local));
+   is (if This.Has_Static_Address
+       then Minerva.Partials.Static_Address
+         (Tagatha.Word_64 (This.Static_Address))
+       elsif This.Has_Address
+       then Minerva.Partials.Pointer (This.Local)
+       else Minerva.Partials.Local (This.Local));
 
    overriding procedure Pop
      (This : Instance;

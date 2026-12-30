@@ -64,6 +64,7 @@ package body Minerva.Trees.Declarations.Subprograms is
          Code.Begin_Routine
            (Name           => This.Get_Entry.Link_Name);
          This.Subprogram_Body.Compile (Code);
+         Code.Exit_Routine;
          Code.End_Routine;
       end if;
    end Compile_Tree;

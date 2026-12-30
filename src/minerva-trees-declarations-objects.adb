@@ -291,7 +291,10 @@ package body Minerva.Trees.Declarations.Objects is
             declare
                use Minerva.Entries.Value.Objects;
                Frame_Words      : constant Natural :=
-                                    This.Object_Type.Get_Type.Size_Words;
+                                    (if Has_Address then 1
+                                     else This.Object_Type.Get_Type
+                                       .Size_Words);
+               --  Of something elsewhere, we have just the address
                New_Offset       : constant Natural :=
                                     Frame_Offset + Frame_Words;
                New_Entry        : constant Object_Reference :=

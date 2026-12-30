@@ -98,11 +98,12 @@ package body Minerva.Entries.Value.Objects is
       elsif This.Has_Address and then This.Variable_State.all then
          Code.Push_Local (This.Local);
          Code.Pop_Indirect (This.Entry_Type.Content);
+      elsif This.Has_Address then
+         --  The first one is the address, whatever is there
+         Code.Pop_Local (This.Local);
+         This.Variable_State.all := True;
       else
          Code.Pop_Local (This.Local, This.Entry_Type.Content);
-         if This.Variable_State /= null then
-            This.Variable_State.all := True;
-         end if;
       end if;
    end Pop;
 

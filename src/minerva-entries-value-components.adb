@@ -34,7 +34,8 @@ package body Minerva.Entries.Value.Components is
       Code : in out Tagatha.Code.Instance'Class)
    is
    begin
-      Code.Pop_Indirect (Offset => Tagatha.Int_32 (This.Word_Offset));
+      Code.Pop_Indirect
+        (This.Entry_Type.Content, Tagatha.Int_32 (This.Word_Offset));
    end Pop;
 
    ----------
@@ -46,7 +47,8 @@ package body Minerva.Entries.Value.Components is
       Code : in out Tagatha.Code.Instance'Class)
    is
    begin
-      Code.Dereference (Offset => Tagatha.Int_32 (This.Word_Offset));
+      Code.Dereference
+        (This.Entry_Type.Content, Tagatha.Int_32 (This.Word_Offset));
    end Push;
 
    ------------------
